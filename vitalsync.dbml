@@ -28,7 +28,7 @@ Table availability_slots {
   date date [not null]
   startTime string [note: 'HH:mm', not null]
   endTime string [note: 'HH:mm', not null]
-  status enum [note: 'available | booked | blocked', default: 'available']
+  status enum [note: 'available | booked', default: 'available']
   createdAt datetime
 
   indexes {
@@ -44,6 +44,8 @@ Table appointments {
   reason string
   status enum [note: 'pending | confirmed | completed | cancelled', default: 'pending']
   cancelReason string
+  paymentStatus enum [note: 'unpaid | paid', default: 'unpaid']
+  stripeSessionId string
   isDeleted boolean [default: false, note: 'soft delete']
   createdAt datetime
   updatedAt datetime
@@ -57,9 +59,7 @@ Table medical_records {
   type enum [note: 'visit | diagnosis | lab | note']
   title string [not null]
   description string
-  diagnosisCode string [note: 'optional ICD-style code']
   recordedAt datetime [not null]
-  isDeleted boolean [default: false]
   createdAt datetime
 }
 
